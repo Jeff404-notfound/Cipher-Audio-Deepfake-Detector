@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIPHER | Audio Deepfake Detector</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body{
+            background-color:#0f172a;
+        }
+    </style>
+
+    <!-- ALWAYS defer scripts -->
+    <script src="js/main.js" ></script>
+    <script src="js/recorder.js" ></script>
+
+</head>
+
+<body class="text-white min-h-screen flex flex-col">
+
+<!-- Navbar -->
+<nav class="w-full border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-8 py-5 flex justify-between items-center">
+        <h1 class="text-4xl font-bold tracking-widest">CIPHER</h1>
+        <span class="text-xl text-slate-400">AI Audio Verification</span>
+    </div>
+</nav>
+
+
+<!-- Main -->
+<main class="flex-grow flex items-center justify-center px-8">
+
+    <div class="w-full max-w-4xl space-y-12">
+
+        <!-- Hero -->
+        <section class="text-center space-y-4">
+            <h2 class="text-5xl md:text-6xl font-bold leading-tight">
+                Audio Deepfake Detector
+            </h2>
+
+            <p class="text-slate-400 text-xl">
+                Identify synthetic voices instantly with machine intelligence.
+            </p>
+        </section>
+
+
+        <!-- Upload Card -->
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-14 shadow-2xl">
+
+            <input id="audioUpload" type="file" accept="audio/*" class="hidden">
+
+            <label for="audioUpload"
+                class="flex flex-col items-center justify-center cursor-pointer space-y-6">
+
+                <div id="uploadBox"
+                    class="border-2 border-dashed border-slate-700 rounded-2xl p-14 w-full text-center hover:border-blue-500 transition">
+                    
+                    <p id="uploadText" class="text-2xl font-semibold">
+                        Drag & Drop Audio
+                    </p>
+
+                    <p class="text-slate-400 mt-3 text-base">
+                        or click to upload (.wav, .mp3)
+                    </p>
+                </div>
+
+            </label>
+
+            <!-- OR divider -->
+            <div class="flex items-center my-8">
+                <div class="flex-grow border-t border-slate-700"></div>
+                <span class="mx-4 text-slate-400">OR</span>
+                <div class="flex-grow border-t border-slate-700"></div>
+            </div>
+
+            <!-- Record Button -->
+            <div class="flex justify-center">
+                <button id="recordBtn"
+                    class="bg-red-600 hover:bg-red-700 transition px-12 py-5 rounded-full text-lg font-semibold shadow-xl">
+                    🎤 Start Recording
+                </button>
+            </div>
+
+            <!-- Audio Preview -->
+            <audio id="audioPlayer" controls class="hidden w-full mt-8"></audio>
+
+        </div>
+
+
+        <!-- Loader -->
+        <div id="loader" class="hidden flex flex-col items-center space-y-4">
+
+            <div class="w-full bg-slate-800 rounded-full h-3 overflow-hidden">
+                <div id="progressBar"
+                    class="h-full bg-blue-500 w-0 transition-all duration-300">
+                </div>
+            </div>
+
+            <p class="text-slate-400 text-sm tracking-wide">
+                Analyzing audio with AI...
+            </p>
+
+        </div>
+
+
+        <!-- Result -->
+        <div id="resultCard"
+            class="hidden bg-slate-900 border border-slate-800 rounded-3xl p-10 shadow-2xl">
+
+            <h3 class="text-2xl font-semibold mb-6">
+                Analysis Result
+            </h3>
+
+            <div class="flex justify-between items-center text-lg">
+                
+                <span>
+                    Prediction:
+                    <span class="text-red-500 font-bold ml-2">
+                        FAKE
+                    </span>
+                </span>
+
+                <span class="text-slate-300">
+                    Confidence: <span class="font-semibold">82%</span>
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<footer class="text-center text-slate-500 text-sm py-8">
+    CIPHER • Machine Learning Powered Audio Authentication
+</footer>
+
+</body>
+</html>
